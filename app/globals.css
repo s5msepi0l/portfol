@@ -21,23 +21,28 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: var(--calm-black);
     --foreground: #ededed;
   }
 }
 
 body {
-  background: var(--background);
+  background: linear-gradient(
+    to bottom,
+    var(--color-calm-black) 5%,
+    #1b1b1b 95%
+  );
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-  height: 250vh;
+  height: 225vh;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 .show {
-    background-color: white;
     position: fixed;
-
-    transition: width 0.3s;
 
     right: 0;
     top: 0;
@@ -48,17 +53,19 @@ body {
 }
 
 .hide {
-    background-color: white;
     position: fixed;
 
-    transition: width 0.3s;
-
+    
     right: 0;
     top: 0;
     z-index: 0;
 
     width: 0%;
     height: 5rem;
+}
+
+.show, .hide {
+  transition: background-color 0.3s ease, width 0.3s ease;
 }
 
 .logo {
@@ -89,8 +96,8 @@ body {
 .contactBox {
   position: absolute;
 
-  top: calc(25vh);
-  left: calc(50vw);
+  top: calc(55vh);
+  left: calc(40vw);
   overflow: hidden;
 
   z-index: 1;
@@ -106,7 +113,7 @@ body {
 
   /* Proper repeating linear gradient syntax */
   background-image: repeating-linear-gradient(
-    to bottom,
+    
     black 0,
     black 10px,
     #D9D9D9 10px,

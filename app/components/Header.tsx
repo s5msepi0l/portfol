@@ -12,9 +12,31 @@ import Image from "next/image";
 
 export default function Header() {
     const [showHeader, setShowHeader] = useState(false);
+    const [headerColor, setHeaderColor] = useState("bg-white");
+    const [textColor, setTextColor] = useState("text-white");
 
     const handleScroll = () => {
-        setShowHeader(window.scrollY > 0);
+        console.log(`scrollY: ${window.scrollY}, height: ${window.innerHeight}`);
+
+        const header = window.scrollY > 0;
+
+        setShowHeader(header);
+        if (header) {
+            setTextColor("text-calm-black");
+
+            if (window.scrollY * 1.00 >= window.innerHeight) {
+                setHeaderColor("bg-none");
+                setTextColor("text-white")
+            } else {
+                setHeaderColor("bg-white");
+                setTextColor("text-calm-black");
+            }
+
+            
+            return;
+        }
+
+        setTextColor("text-white");
     }
 
     useEffect(() => {
@@ -25,7 +47,7 @@ export default function Header() {
 
     return (
         <nav className="fixed z-10 w-full h-20">
-            <div className={showHeader ? "show" : "hide"}></div>
+            <div className={showHeader ? `show ${headerColor}` : `hide`}></div>
 
             <div className={`
                 ${anonymousPro.className}
@@ -65,12 +87,12 @@ export default function Header() {
                     transition-colors
                     font-bold
                     text-2xl
-                    ${showHeader ? "text-calm-black" : "text-white"}
+                    ${textColor}
                     `}>
-                    <h1>Home</h1>
-                    <h1>About</h1>
-                    <h1>Projects</h1>
-                    <h1>|  Contact</h1>
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#projects">Projects</a>
+                    <a>|  Contact</a>
                 </div>
             </div>
     </nav>

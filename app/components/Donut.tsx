@@ -98,11 +98,11 @@ export default function Donut() {
     }, []);
 
   return (
-    <div className="rotate-90">
+    <div className="rotate-90 z-20 select-none">
         
         <pre
       ref={containerRef}
-      className={`${anonymousPro.className} overflow-hidden w-full origin-left`}
+      className={`${anonymousPro.className} overflow-hidden w-full origin-left text-rose-950`}
       style={{
         // monospace makes each character spacing uniform but I kinda like the weird effect
         // that using other fonts does
