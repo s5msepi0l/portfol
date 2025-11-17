@@ -33,9 +33,9 @@ export default function Projects() {
 
     useEffect(() => {
         let tmp = {
-                type: "web app",
+                type: "web game",
                 name: "memory test",
-                description: "Small nextjs game to test you're visual memory",
+                description: "Nextjs game to test visual memory",
                 url: "https://github.com/s5msepi0l/memoryTest"
         };
 
@@ -79,8 +79,11 @@ export default function Projects() {
                 <h3 className="text-4xl font-light ">{projectDisplay?.type}</h3>
                 <h1 className="text-5xl mb-8">{projectDisplay?.name}</h1>
                 <h4 className="text-2xl mb-16 text-gray-200">{projectDisplay?.description}</h4>
-            
-                <a className="text-2xl font-light" target="_blank" href={projectDisplay?.url}>View source code</a>
+
+                <a className="text-2xl font-light flex items-center justify-center" target="_blank" href={projectDisplay?.url}>View source code
+                    <Image className="invert" height={25} width="25" alt="arrow" src="arrow.svg"/>
+                </a>
+                
             </div>
 
             <div className={`

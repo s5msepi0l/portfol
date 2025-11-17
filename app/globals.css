@@ -102,7 +102,7 @@ html {
 
   z-index: 1;
 
-    box-shadow: 4 4 0 0px black;
+    box-shadow: 6 6 0 0 black;
 }
 
 .contactBox::before {

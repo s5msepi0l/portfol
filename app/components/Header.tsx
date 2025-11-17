@@ -77,7 +77,7 @@ export default function Header() {
                 <div className={`
                     flex 
                     
-                    w-1/5
+                    w-1/7
                     mr-8
 
                     justify-between
@@ -92,7 +92,6 @@ export default function Header() {
                     <a href="#home">Home</a>
                     <a href="#about">About</a>
                     <a href="#projects">Projects</a>
-                    <a>|  Contact</a>
                 </div>
             </div>
     </nav>
